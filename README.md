@@ -1,50 +1,120 @@
 # SGMI---Proyecto-de-Requisitos
-SGMI - Sistema de Gestión y Mantenimiento Industrial
+Sistema de Gestión y Mantención de Activos Industriales — Manufacturas Andina S.A.
 
-SGMI es una plataforma integral diseñada para optimizar la gestión operativa de los trabajadores y recursos de una empresa. A través de herramientas digitales modernas, el sistema permite supervisar el desempeño del personal, realizar trazabilidad mediante códigos QR, gestionar fallas técnicas, controlar el inventario y analizar métricas de tiempo en tiempo real.
+Aplicación web y móvil diseñada para centralizar el inventario de maquinaria industrial, estandarizar la trazabilidad de mantenciones (correctivas y preventivas), vincular el consumo de repuestos de bodega y gestionar el control de acceso del personal operativo y administrativo de Manufacturas Andina S.A. (planta de fabricación de envases plásticos).
 
-Características Principales
+1. Contexto y Problemática Resuelta
 
-+ Gestión de Trabajadores e Historial QR:
+En la operación industrial de Manufacturas Andina S.A. (extrusoras, inyectoras, compresores, cintas transportadoras, moldes, montacargas y calderas), la información histórica se encontraba dispersa entre planillas Excel, bitácoras en papel y mensajería informal. Este sistema aborda los siguientes desafíos críticos del entorno de planta:
 
-Asignación de identificadores únicos mediante códigos QR para cada trabajador o estación de trabajo.
+Identificación única de activos: Estandarización del catálogo de equipos para evitar duplicidades o ambigüedad por apodos o ubicaciones.
 
-Escaneo rápido para registrar entradas, salidas, asignación de tareas e historial de actividades realizadas.
+Historial consolidado por equipo: Registro unificado de fallas, tiempos de detención (MTTR), intervenciones realizadas y traspasos entre turnos.
 
-+ Revisión y Reporte de Fallas:
+Trazabilidad de repuestos e insumos: Vinculación directa entre las órdenes de trabajo de mantenimiento y los despachos realizados por bodega.
 
-Registro detallado de incidencias, averías o fallas operativas reportadas por el personal.
+Operación en terreno y conectividad intermitente: Flujo pensado para dispositivos móviles en planta, tolerante a zonas con baja o intermitente conexión a Internet y condiciones industriales exigentes.
 
-Seguimiento del estado de cada falla (Pendiente, En Proceso, Resuelta) y asignación de responsables.
+Control de acceso centralizado: Administración formal de usuarios mediante RUT chileno y asignación de un rol único por perfil.
 
-+ Gestión de Inventario:
+2. Roles y Control de Acceso (RBAC)
 
-Control de stock de herramientas, repuestos e insumos utilizados en las operaciones diarias.
+El sistema implementa una regla estricta de un único rol asignado por perfil de usuario. Cada rol responde a las responsabilidades operativas de la planta y la administración TI:
 
-Alertas de bajo inventario y trazabilidad de qué trabajador utilizó cada recurso.
+Rol
 
-+ Métricas de Tiempo y Rendimiento:
+Responsabilidades en el Sistema
 
-Medición precisa de los tiempos de ejecución de tareas y resolución de fallas.
+Administrador Informático
 
-Panel de indicadores (KPIs) para evaluar la productividad del equipo y detectar cuellos de botella.
+Único rol autorizado para registrar empleados mediante su RUT chileno (validado con algoritmo Módulo 11), asignar o cambiar el rol único de cada perfil, activar/desactivar cuentas y auditar cambios de acceso. No realiza operaciones de bodega ni aprobaciones de planta.
 
-+ Tecnologías Utilizadas
+Técnico
 
-Frontend: HTML5, CSS3, JavaScript / React / Vue (especificar)
+Inspecciona equipos en terreno, registra hallazgos y fallas, consulta historiales/manuales, ejecuta mantenciones correctivas y preventivas, registra tiempos de intervención y solicita repuestos.
 
-Backend: Node.js / Python / PHP / Java (especificar)
+Supervisor
 
-Base de Datos: PostgreSQL / MySQL / MongoDB (especificar)
+Coordina y prioriza órdenes de trabajo según criticidad operacional, asigna intervenciones a los técnicos, monitorea equipos detenidos y verifica el avance entre turnos.
 
-Generación y Lectura QR: Librerías de escaneo web/móvil
+Personal de bodega
 
-+ Uso Básico del Sistema
+Gestiona el inventario de repuestos e insumos (rodamientos, correas, sellos, lubricantes, sensores, etc.) y registra su entrega asociándolos directamente al equipo e intervención correspondiente.
 
-1. Registro de Personal: Da de alta a los trabajadores en el módulo de Usuarios para generar automáticamente su credencial con código QR.
+Gerencia
 
-2. Escaneo en Planta/Operación: Utiliza la cámara de un dispositivo móvil o lector conectado para escanear el QR del trabajador y registrar el inicio/fin de una labor.
+Consulta indicadores consolidados de disponibilidad, recurrencia de fallas, tiempos de detención, consumo de repuestos y costos para la toma de decisiones sobre reparación o renovación de activos.
 
-3. Reporte de Incidencias: Si ocurre un problema técnico, ingresa a Revisión de Fallas, documenta el evento y asocia los materiales necesarios desde el módulo de Inventario.
+3. Reglas de Negocio de Identidad y Seguridad
 
-4. Análisis: Revisa el Dashboard de Métricas para consultar los tiempos promedio de respuesta y eficiencia por trabajador.
+Validación de RUT Chileno: Todo registro o búsqueda de empleado valida formato estándar y dígito verificador mediante el algoritmo Módulo 11.
+
+Rol Único por Perfil: Cada cuenta posee exactamente un rol activo (ADMINISTRADOR_INFORMATICO, TECNICO, SUPERVISOR, PERSONAL_BODEGA o GERENCIA). Al reasignar un rol, el nuevo reemplaza al anterior dejando registro de auditoría.
+
+Gestión de Credenciales: Las contraseñas se almacenan encriptadas mediante hash seguro (bcrypt / argon2). Las cuentas creadas desde la precarga inicial o por el Administrador Informático incluyen la bandera debe_cambiar_clave = true para forzar su actualización en el primer inicio de sesión.
+
+Auditoría Básica: Se registra quién crea o modifica cada perfil, su estado o su rol, junto con la marca de tiempo correspondiente.
+
+4. Precarga de Datos (Seed) y Credenciales de Prueba
+
+El proyecto incluye un script de inicialización (seed) idempotente con 1 perfil ficticio por cada uno de los 5 roles, utilizando RUTs válidos bajo Módulo 11 y el dominio corporativo @manufacturasandinas.cl:
+
+Rol
+
+Nombre
+
+RUT Ficticio
+
+Correo Corporativo
+
+Contraseña Inicial
+
+Administrador Informático
+
+Camila Soto
+
+11.111.111-1
+
+camila.soto@manufacturasandinas.cl
+
+Andinas2026!
+
+Técnico
+
+Matías Rojas
+
+22.222.222-2
+
+matias.rojas@manufacturasandinas.cl
+
+Andinas2026!
+
+Supervisor
+
+Daniela Fuentes
+
+12.345.678-5
+
+daniela.fuentes@manufacturasandinas.cl
+
+Andinas2026!
+
+Personal de bodega
+
+Sebastián Morales
+
+15.987.654-3
+
+sebastian.morales@manufacturasandinas.cl
+
+Andinas2026!
+
+Gerencia
+
+Rodrigo Valdés
+
+10.555.444-K
+
+rodrigo.valdes@manufacturasandinas.cl
+
+Andinas2026!
