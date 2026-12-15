@@ -46,11 +46,11 @@ El proyecto incluye un script de inicialización (`seed`) idempotente con **1 pe
 
 | Rol | Nombre | RUT Ficticio | Correo Corporativo | Contraseña Inicial |
 | :--- | :--- | :--- | :--- | :--- |
-| **Administrador Informático** | Camila Soto | `11.111.111-1` | `camila.soto@manufacturasandinas.cl` | `Andinas2026!` |
-| **Técnico** | Matías Rojas | `22.222.222-2` | `matias.rojas@manufacturasandinas.cl` | `Andinas2026!` |
-| **Supervisor** | Daniela Fuentes | `12.345.678-5` | `daniela.fuentes@manufacturasandinas.cl` | `Andinas2026!` |
-| **Personal de bodega** | Sebastián Morales | `15.987.654-3` | `sebastian.morales@manufacturasandinas.cl` | `Andinas2026!` |
-| **Gerencia** | Rodrigo Valdés | `10.555.444-K` | `rodrigo.valdes@manufacturasandinas.cl` | `Andinas2026!` |
+| **Administrador Informático** | Camila Soto | `11.111.111-1` | `camila.soto@manufacturasandinas.cl` | `andinas` |
+| **Técnico** | Matías Rojas | `22.222.222-2` | `matias.rojas@manufacturasandinas.cl` | `andinas` |
+| **Supervisor** | Daniela Fuentes | `12.345.678-5` | `daniela.fuentes@manufacturasandinas.cl` | `andinas` |
+| **Personal de bodega** | Sebastián Morales | `15.987.654-3` | `sebastian.morales@manufacturasandinas.cl` | `andinas` |
+| **Gerencia** | Rodrigo Valdés | `10.555.444-3` | `rodrigo.valdes@manufacturasandinas.cl` | `andinas` |
 
 ---
 
